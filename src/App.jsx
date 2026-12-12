@@ -5,6 +5,7 @@ import Cadastro from "./page/Cadastro";
 import CadastroAdmin from "./page/CadastroAdmin";
 import LoginAdmin from "./page/LoginAdmin";
 import Login from "./page/Login";
+import DetalheProduto from './page/DetalheProduto';
 
 function App() {
     return (
@@ -22,6 +23,10 @@ function App() {
 
                 <Route
                     path="/admincadastro"element={<CadastroAdmin />}/>
+
+                <Route
+                    path="/produto"element={<DetalheProduto />}
+/>
 
             </Routes>
         </BrowserRouter>
