@@ -1,0 +1,307 @@
+
+/* ==============================
+   PRODUTOS DE INTERESSE
+============================== */
+
+.favoritos-overlay {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 9999;
+
+    width: 365px;
+    max-width: calc(100vw - 25px);
+
+    background: transparent;
+}
+
+/* MODAL */
+
+.favoritos-modal {
+    width: 100%;
+    max-height: 570px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px 10px 25px;
+
+    background: #FFFFFF;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+
+    overflow: hidden;
+}
+
+/* CABEÇALHO */
+
+.favoritos-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 14px 20px;
+}
+
+.favoritos-modal-header h2 {
+    margin: 0;
+
+    color: #111111;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.favoritos-modal-header p {
+    margin: 8px 0 0;
+
+    color: #777777;
+    font-size: 15px;
+    line-height: 1.3;
+}
+
+.favoritos-fechar {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: transparent;
+    border: none;
+
+    color: #111111;
+    cursor: pointer;
+}
+
+.favoritos-fechar:hover {
+    color: #669923;
+}
+
+/* LISTA */
+
+.favoritos-lista {
+    display: flex;
+    flex-direction: column;
+
+    max-height: 350px;
+
+    margin: 15px 0;
+
+    border: 1px solid #D9E2E8;
+
+    overflow-y: auto;
+}
+
+/* CARD DO PRODUTO */
+
+.favoritos-produto {
+    min-height: 108px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px;
+
+    background: #FFFFFF;
+    border-bottom: 1px solid #D9E2E8;
+}
+
+.favoritos-produto:last-child {
+    border-bottom: none;
+}
+
+/* IMAGEM */
+
+.favoritos-produto-imagem {
+    width: 62px;
+    height: 88px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.favoritos-produto-imagem img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* INFORMAÇÕES */
+
+.favoritos-produto-info {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.favoritos-produto-info h3 {
+    margin: 0;
+
+    color: #111111;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.favoritos-produto-info p {
+    margin: 0;
+
+    color: #666666;
+    font-size: 14px;
+}
+
+/* BOTÃO EXCLUIR */
+
+.favoritos-remover {
+    width: 55px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #F0F0F0;
+    border: none;
+    border-radius: 10px;
+
+    color: #111111;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.favoritos-remover:hover {
+    background: #FCEAEA;
+    color: #D93636;
+}
+
+/* RODAPÉ */
+
+.favoritos-rodape {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 0 14px;
+}
+
+.favoritos-total {
+    display: none;
+}
+
+/* SOLICITAR ORÇAMENTO */
+
+.favoritos-orcamento {
+    width: 100%;
+    min-height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    background: #669923;
+    border: none;
+    border-radius: 9px;
+
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.15);
+
+    transition: 0.3s ease;
+}
+
+.favoritos-orcamento:hover {
+    background: #557F1D;
+}
+
+/* LISTA VAZIA */
+
+.favoritos-vazio {
+    min-height: 220px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 25px;
+
+    text-align: center;
+}
+
+.favoritos-vazio svg {
+    width: 45px;
+    height: 45px;
+    color: #AAAAAA;
+}
+
+.favoritos-vazio h3 {
+    margin: 0;
+    color: #333333;
+    font-size: 17px;
+}
+
+.favoritos-vazio p {
+    margin: 0;
+    color: #777777;
+    font-size: 13px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 500px) {
+    .favoritos-overlay {
+        right: -8px;
+        width: calc(100vw - 24px);
+    }
+
+    .favoritos-modal {
+        max-height: 80vh;
+        padding: 18px 8px;
+    }
+
+    .favoritos-modal-header h2 {
+        font-size: 19px;
+    }
+
+    .favoritos-produto {
+        min-height: 95px;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .favoritos-produto-imagem {
+        width: 55px;
+        height: 78px;
+    }
+
+    .favoritos-produto-info h3 {
+        font-size: 14px;
+    }
+
+    .favoritos-remover {
+        width: 43px;
+        height: 42px;
+    }
+}

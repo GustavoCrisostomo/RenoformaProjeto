@@ -1,12 +1,37 @@
-import '../../styles/productsCard.css'
-import coracaoFavoritos from '../../assets/img/coracaoFavoritos.svg'
-import coracaoFavoritosVerde from '../../assets/img/coracaoFavoritoVerde.svg'
-import { useState } from 'react';
+
+import '../../styles/productsCard.css';
+
+import coracaoFavoritos from '../../assets/img/coracaoFavoritos.svg';
+import coracaoFavoritosVerde from '../../assets/img/coracaoFavoritoVerde.svg';
+
+import Favoritos from '../../context/FavoritosContexto';
 import { Link } from 'react-router-dom';
 
-function ProductsCard({ image, title, reference }) {
+function ProductsCard({ image, title, reference, slug }) {
 
-    const [favorito, setFavorito] = useState(false);
+    const {
+        adicionarFavorito,
+        removerFavorito,
+        ehFavorito
+    } = Favoritos.usarFavoritos();
+
+    const favorito = ehFavorito(slug);
+
+    function alternarFavorito() {
+        const produto = {
+            id: slug,
+            image,
+            title,
+            reference,
+            slug
+        };
+
+        if (favorito) {
+            removerFavorito(slug);
+        } else {
+            adicionarFavorito(produto);
+        }
+    }
 
     return (
         <article className="product-card">
@@ -14,11 +39,20 @@ function ProductsCard({ image, title, reference }) {
             <button
                 type="button"
                 className="favorite-btn"
-                onClick={() => setFavorito(!favorito)}
-                aria-label={favorito ? "Remover dos favoritos" : "Adicionar aos favoritos"}
+                onClick={alternarFavorito}
+                aria-label={
+                    favorito
+                        ? 'Remover dos favoritos'
+                        : 'Adicionar aos favoritos'
+                }
+                aria-pressed={favorito}
             >
                 <img
-                    src={favorito ? coracaoFavoritosVerde : coracaoFavoritos}
+                    src={
+                        favorito
+                            ? coracaoFavoritosVerde
+                            : coracaoFavoritos
+                    }
                     alt=""
                 />
             </button>
@@ -33,7 +67,10 @@ function ProductsCard({ image, title, reference }) {
 
                 <span>{reference}</span>
 
-                <Link to="/produto" className="btn-veja-mais">
+                <Link
+                    to={`/produto/${slug}`}
+                    className="btn-veja-mais"
+                >
                     Veja Mais
                 </Link>
 

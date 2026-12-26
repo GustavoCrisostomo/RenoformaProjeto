@@ -16,7 +16,7 @@
 .modal-orcamento {
     position: relative;
     width: 100%;
-    max-width: 500px;
+    max-width: 700px;
     max-height: 90vh;
     overflow-y: auto;
 
@@ -27,12 +27,14 @@
 }
 
 .modal-orcamento h2 {
+    text-align: center;
     margin: 0 0 10px;
     color: #222;
     font-size: 25px;
 }
 
 .modal-subtitulo {
+    text-align: center;
     color: #666;
     font-size: 14px;
     margin-bottom: 22px;

@@ -1,10 +1,11 @@
-import '../styles/diferencial.css'
-import profile from '../assets/img/ícone-profile.svg'
-import orçamento from '../assets/img/ícone-list.svg'
-import garantia from '../assets/img/ícone-verificado.svg'
-import assistencia from '../assets/img/ícone-tools.svg'
-import caminhao from '../assets/img/ícone-truck.svg'
-import anos from '../assets/img/ícone-tradição.svg'
+import "../../styles/diferencial.css";
+
+import profile from "../../assets/img/ícone-profile.svg";
+import orçamento from "../../assets/img/ícone-list.svg";
+import garantia from "../../assets/img/ícone-verificado.svg";
+import assistencia from "../../assets/img/ícone-tools.svg";
+import caminhao from "../../assets/img/ícone-truck.svg";
+import anos from "../../assets/img/ícone-tradição.svg";
 
 
 function Diferencial() {
